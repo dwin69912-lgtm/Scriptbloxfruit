@@ -1,0 +1,414 @@
+local Players = game:GetService("Players")
+local Plr = Players.LocalPlayer
+local PlayerGui = Plr:WaitForChild("PlayerGui")
+if PlayerGui:FindFirstChild("DON_hud") then PlayerGui.DON_hud:Destroy() end
+
+local LOGO_ID = "rbxassetid://71941541643732"
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "DON_hud"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.Parent = PlayerGui
+
+-- LOGO TRÒN
+local LogoBtn = Instance.new("ImageButton")
+LogoBtn.Size = UDim2.new(0, 64, 0, 64)
+LogoBtn.Position = UDim2.new(0, 20, 0.5, -32)
+LogoBtn.BackgroundColor3 = Color3.fromRGB(12,10,22)
+LogoBtn.Active = true
+LogoBtn.Draggable = true
+LogoBtn.Image = LOGO_ID
+LogoBtn.ScaleType = Enum.ScaleType.Crop
+LogoBtn.Parent = ScreenGui
+local LogoCorner = Instance.new("UICorner")
+LogoCorner.CornerRadius = UDim.new(1, 0)
+LogoCorner.Parent = LogoBtn
+local LogoStroke = Instance.new("UIStroke")
+LogoStroke.Color = Color3.fromRGB(138,43,226)
+LogoStroke.Thickness = 3
+LogoStroke.Parent = LogoBtn
+
+-- MAIN
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 560, 0, 380)
+Main.Position = UDim2.new(0.5, -280, 0.5, -190)
+Main.BackgroundColor3 = Color3.fromRGB(12,10,22)
+Main.Active = true
+Main.Draggable = true
+Main.Parent = ScreenGui
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = Main
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(138,43,226)
+MainStroke.Thickness = 2
+MainStroke.Parent = Main
+
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 44)
+Header.BackgroundColor3 = Color3.fromRGB(18,14,35)
+Header.Parent = Main
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -60, 1, 0)
+Title.Position = UDim2.new(0, 14, 0, 0)
+Title.Text = "DON_hud Final  |  Blox Fruits"
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.TextColor3 = Color3.fromRGB(190,130,255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 16
+Title.BackgroundTransparency = 1
+Title.Parent = Header
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 28, 0, 28)
+CloseBtn.Position = UDim2.new(1, -36, 0, 8)
+CloseBtn.Text = "X"
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180,40,80)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Parent = Header
+
+-- PANEL TRÁI
+local LeftPanel = Instance.new("Frame")
+LeftPanel.Size = UDim2.new(0.5, -15, 0, 240)
+LeftPanel.Position = UDim2.new(0, 10, 0, 52)
+LeftPanel.BackgroundColor3 = Color3.fromRGB(18,15,35)
+LeftPanel.Parent = Main
+local LeftTitle = Instance.new("TextLabel")
+LeftTitle.Size = UDim2.new(1, -20, 0, 26)
+LeftTitle.Position = UDim2.new(0, 10, 0, 6)
+LeftTitle.Text = "★  QUEST THEO LEVEL"
+LeftTitle.TextXAlignment = Enum.TextXAlignment.Left
+LeftTitle.TextColor3 = Color3.fromRGB(190,130,255)
+LeftTitle.Font = Enum.Font.GothamBold
+LeftTitle.TextSize = 13
+LeftTitle.BackgroundTransparency = 1
+LeftTitle.Parent = LeftPanel
+local InfoLabel = Instance.new("TextLabel")
+InfoLabel.Size = UDim2.new(1, -20, 0, 200)
+InfoLabel.Position = UDim2.new(0, 10, 0, 34)
+InfoLabel.TextWrapped = true
+InfoLabel.TextXAlignment = Enum.TextXAlignment.Left
+InfoLabel.TextYAlignment = Enum.TextYAlignment.Top
+InfoLabel.TextColor3 = Color3.fromRGB(220,220,230)
+InfoLabel.Font = Enum.Font.Gotham
+InfoLabel.TextSize = 12
+InfoLabel.BackgroundTransparency = 1
+InfoLabel.Parent = LeftPanel
+
+-- PANEL PHẢI
+local RightPanel = Instance.new("Frame")
+RightPanel.Size = UDim2.new(0.5, -15, 0, 240)
+RightPanel.Position = UDim2.new(0.5, 5, 0, 52)
+RightPanel.BackgroundColor3 = Color3.fromRGB(18,15,35)
+RightPanel.Parent = Main
+local RightTitle = Instance.new("TextLabel")
+RightTitle.Size = UDim2.new(1, -20, 0, 26)
+RightTitle.Position = UDim2.new(0, 10, 0, 6)
+RightTitle.Text = "⚙  CHỌN MATERIAL"
+RightTitle.TextXAlignment = Enum.TextXAlignment.Left
+RightTitle.TextColor3 = Color3.fromRGB(190,130,255)
+RightTitle.Font = Enum.Font.GothamBold
+RightTitle.TextSize = 13
+RightTitle.BackgroundTransparency = 1
+RightTitle.Parent = RightPanel
+
+local MaterialData = {
+    ["Angel Wings"] = { Monster = "Royal Soldier", Area = "SkyArea2" },
+    ["Mystic Droplet"] = { Monster = "Water Fighter", Area = "ForgottenIsland" },
+    ["Vampire Fang"] = { Monster = "Vampire", Area = "Graveyard" },
+    ["Gunpowder"] = { Monster = "Pistol Billionaire", Area = "Mansion" },
+    ["Conjured Cocoa"] = { Monster = "Chocolate Bar Battler", Area = "Chocolate" },
+    ["Mini Tusk"] = { Monster = "Mythological Pirate", Area = "BigMansion" },
+    ["Fish Tail"] = { Monster = "Fishman Warrior / Commando", Area = "Underwater City" },
+    ["Magma Ore"] = { Monster = "Military Soldier / Spy", Area = "Magma" },
+    ["Leather + Scrap Metal"] = { Monster = "Pirate / Brute", Area = "Pirate Village" },
+    ["Radiactive Material"] = { Monster = "Factory Staff", Area = "Bar" },
+}
+local QuestTable = {
+    { Min = 1, Max = 9, Quest = "BanditQuest1", Monster = "Bandit", Area = "Jungle" },
+    { Min = 10, Max = 14, Quest = "MonkeyQuest", Monster = "Monkey", Area = "Jungle" },
+    { Min = 15, Max = 29, Quest = "GorillaQuest", Monster = "Gorilla", Area = "Jungle" },
+    { Min = 30, Max = 39, Quest = "PirateQuest", Monster = "Pirate", Area = "Pirate Village" },
+    { Min = 40, Max = 59, Quest = "BruteQuest", Monster = "Brute", Area = "Pirate Village" },
+    { Min = 60, Max = 74, Quest = "DesertQuest", Monster = "Desert Bandit", Area = "Desert" },
+    { Min = 75, Max = 89, Quest = "DesertQuest", Monster = "Desert Officer", Area = "Desert" },
+    { Min = 90, Max = 99, Quest = "SnowQuest", Monster = "Snow Bandit", Area = "Snow Village" },
+    { Min = 100, Max = 119, Quest = "SnowQuest", Monster = "Snowman", Area = "Snow Village" },
+    { Min = 120, Max = 149, Quest = "MarineQuest", Monster = "Chief Petty Officer", Area = "Marine Fortress" },
+    { Min = 150, Max = 174, Quest = "SkyQuest", Monster = "Sky Bandit", Area = "Sky Island" },
+    { Min = 175, Max = 189, Quest = "SkyQuest", Monster = "Dark Master", Area = "Sky Island" },
+    { Min = 190, Max = 209, Quest = "PrisonerQuest", Monster = "Prisoner", Area = "Prison" },
+    { Min = 210, Max = 249, Quest = "PrisonerQuest", Monster = "Dangerous Prisoner", Area = "Prison" },
+    { Min = 250, Max = 299, Quest = "ColosseumQuest", Monster = "Toga Warrior / Gladiator", Area = "Colosseum" },
+    { Min = 300, Max = 324, Quest = "MagmaQuest", Monster = "Military Soldier", Area = "Magma Village" },
+    { Min = 325, Max = 374, Quest = "MagmaQuest", Monster = "Military Spy", Area = "Magma Village" },
+    { Min = 375, Max = 399, Quest = "FishmanQuest", Monster = "Fishman Warrior", Area = "Underwater City" },
+    { Min = 400, Max = 449, Quest = "FishmanQuest", Monster = "Fishman Commando", Area = "Underwater City" },
+    { Min = 450, Max = 474, Quest = "SkyExp1Quest", Monster = "God's Guard", Area = "Sky Upper" },
+    { Min = 475, Max = 524, Quest = "SkyExp1Quest", Monster = "Shanda", Area = "Sky Upper" },
+    { Min = 525, Max = 549, Quest = "SkyExp2Quest", Monster = "Royal Squad", Area = "Sky Upper" },
+    { Min = 550, Max = 624, Quest = "SkyExp2Quest", Monster = "Royal Soldier", Area = "Sky Upper" },
+    { Min = 625, Max = 649, Quest = "FountainQuest", Monster = "Galley Pirate", Area = "Fountain City" },
+    { Min = 650, Max = 700, Quest = "FountainQuest", Monster = "Galley Captain", Area = "Fountain City" },
+}
+
+local selectedMaterial = "Angel Wings"
+local function UpdateInfo()
+    local level = 1
+    pcall(function() level = Plr:WaitForChild("Data"):WaitForChild("Level").Value end)
+    local q = nil
+    for _, v in ipairs(QuestTable) do if level >= v.Min and level <= v.Max then q = v break end end
+    local m = MaterialData[selectedMaterial]
+    local text = "Level: " .. level .. "\n"
+    if q then text = text .. "Quest: " .. q.Quest .. "\nĐánh: " .. q.Monster .. "\nKhu: " .. q.Area .. "\n\n" end
+    if m then text = text .. "Material: " .. selectedMaterial .. "\nQuái: " .. m.Monster .. "\nKhu: " .. m.Area .. "\n\n→ Chạy tới NPC, nhận quest tay, đánh tay." end
+    InfoLabel.Text = text
+end
+
+local y = 38
+for mat, _ in pairs(MaterialData) do
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -20, 0, 22)
+    btn.Position = UDim2.new(0, 10, 0, y)
+    btn.Text = mat
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.BackgroundColor3 = Color3.fromRGB(30,25,55)
+    btn.Font = Enum.Font.Gotham
+    btn.TextSize = 11
+    btn.Parent = RightPanel
+    btn.MouseButton1Click:Connect(function() selectedMaterial = mat UpdateInfo() end)
+    y = y + 26
+    if y > 220 then break end
+end
+
+local Bottom = Instance.new("Frame")
+Bottom.Size = UDim2.new(1, -20, 0, 36)
+Bottom.Position = UDim2.new(0, 10, 0, 302)
+Bottom.BackgroundColor3 = Color3.fromRGB(18,15,35)
+Bottom.Parent = Main
+local BottomLabel = Instance.new("TextLabel")
+BottomLabel.Size = UDim2.new(1, -20, 1, 0)
+BottomLabel.Position = UDim2.new(0, 10, 0, 0)
+BottomLabel.Text = "DON_hud Final • Bấm logo để tắt / mở"
+BottomLabel.TextXAlignment = Enum.TextXAlignment.Left
+BottomLabel.TextColor3 = Color3.fromRGB(170,170,190)
+BottomLabel.Font = Enum.Font.Gotham
+BottomLabel.TextSize = 11
+BottomLabel.BackgroundTransparency = 1
+BottomLabel.Parent = Bottom
+
+local menuOpen = true
+local function ToggleMenu() menuOpen = not menuOpen Main.Visible = menuOpen end
+LogoBtn.MouseButton1Click:Connect(ToggleMenu)
+CloseBtn.MouseButton1Click:Connect(ToggleMenu)
+UpdateInfo()
+pcall(function() Plr.Data.Level.Changed:Connect(UpdateInfo) end)
+print("DON_hud Final đã chạy - Logo ID 71941541643732")-- DON_hud Final - Đã gắn ID ảnh
+-- File: DON_hud.lua
+
+local Players = game:GetService("Players")
+local Plr = Players.LocalPlayer
+local PlayerGui = Plr:WaitForChild("PlayerGui")
+if PlayerGui:FindFirstChild("DON_hud") then PlayerGui.DON_hud:Destroy() end
+
+local LOGO_ID = "rbxassetid://71941541643732"
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "DON_hud"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.Parent = PlayerGui
+
+-- LOGO TRÒN
+local LogoBtn = Instance.new("ImageButton")
+LogoBtn.Size = UDim2.new(0, 64, 0, 64)
+LogoBtn.Position = UDim2.new(0, 20, 0.5, -32)
+LogoBtn.BackgroundColor3 = Color3.fromRGB(12,10,22)
+LogoBtn.Active = true
+LogoBtn.Draggable = true
+LogoBtn.Image = LOGO_ID
+LogoBtn.ScaleType = Enum.ScaleType.Crop
+LogoBtn.Parent = ScreenGui
+local LogoCorner = Instance.new("UICorner")
+LogoCorner.CornerRadius = UDim.new(1, 0)
+LogoCorner.Parent = LogoBtn
+local LogoStroke = Instance.new("UIStroke")
+LogoStroke.Color = Color3.fromRGB(138,43,226)
+LogoStroke.Thickness = 3
+LogoStroke.Parent = LogoBtn
+
+-- MAIN
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 560, 0, 380)
+Main.Position = UDim2.new(0.5, -280, 0.5, -190)
+Main.BackgroundColor3 = Color3.fromRGB(12,10,22)
+Main.Active = true
+Main.Draggable = true
+Main.Parent = ScreenGui
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = Main
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(138,43,226)
+MainStroke.Thickness = 2
+MainStroke.Parent = Main
+
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 44)
+Header.BackgroundColor3 = Color3.fromRGB(18,14,35)
+Header.Parent = Main
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -60, 1, 0)
+Title.Position = UDim2.new(0, 14, 0, 0)
+Title.Text = "DON_hud Final  |  Blox Fruits"
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.TextColor3 = Color3.fromRGB(190,130,255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 16
+Title.BackgroundTransparency = 1
+Title.Parent = Header
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 28, 0, 28)
+CloseBtn.Position = UDim2.new(1, -36, 0, 8)
+CloseBtn.Text = "X"
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180,40,80)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Parent = Header
+
+-- PANEL TRÁI
+local LeftPanel = Instance.new("Frame")
+LeftPanel.Size = UDim2.new(0.5, -15, 0, 240)
+LeftPanel.Position = UDim2.new(0, 10, 0, 52)
+LeftPanel.BackgroundColor3 = Color3.fromRGB(18,15,35)
+LeftPanel.Parent = Main
+local LeftTitle = Instance.new("TextLabel")
+LeftTitle.Size = UDim2.new(1, -20, 0, 26)
+LeftTitle.Position = UDim2.new(0, 10, 0, 6)
+LeftTitle.Text = "★  QUEST THEO LEVEL"
+LeftTitle.TextXAlignment = Enum.TextXAlignment.Left
+LeftTitle.TextColor3 = Color3.fromRGB(190,130,255)
+LeftTitle.Font = Enum.Font.GothamBold
+LeftTitle.TextSize = 13
+LeftTitle.BackgroundTransparency = 1
+LeftTitle.Parent = LeftPanel
+local InfoLabel = Instance.new("TextLabel")
+InfoLabel.Size = UDim2.new(1, -20, 0, 200)
+InfoLabel.Position = UDim2.new(0, 10, 0, 34)
+InfoLabel.TextWrapped = true
+InfoLabel.TextXAlignment = Enum.TextXAlignment.Left
+InfoLabel.TextYAlignment = Enum.TextYAlignment.Top
+InfoLabel.TextColor3 = Color3.fromRGB(220,220,230)
+InfoLabel.Font = Enum.Font.Gotham
+InfoLabel.TextSize = 12
+InfoLabel.BackgroundTransparency = 1
+InfoLabel.Parent = LeftPanel
+
+-- PANEL PHẢI
+local RightPanel = Instance.new("Frame")
+RightPanel.Size = UDim2.new(0.5, -15, 0, 240)
+RightPanel.Position = UDim2.new(0.5, 5, 0, 52)
+RightPanel.BackgroundColor3 = Color3.fromRGB(18,15,35)
+RightPanel.Parent = Main
+local RightTitle = Instance.new("TextLabel")
+RightTitle.Size = UDim2.new(1, -20, 0, 26)
+RightTitle.Position = UDim2.new(0, 10, 0, 6)
+RightTitle.Text = "⚙  CHỌN MATERIAL"
+RightTitle.TextXAlignment = Enum.TextXAlignment.Left
+RightTitle.TextColor3 = Color3.fromRGB(190,130,255)
+RightTitle.Font = Enum.Font.GothamBold
+RightTitle.TextSize = 13
+RightTitle.BackgroundTransparency = 1
+RightTitle.Parent = RightPanel
+
+local MaterialData = {
+    ["Angel Wings"] = { Monster = "Royal Soldier", Area = "SkyArea2" },
+    ["Mystic Droplet"] = { Monster = "Water Fighter", Area = "ForgottenIsland" },
+    ["Vampire Fang"] = { Monster = "Vampire", Area = "Graveyard" },
+    ["Gunpowder"] = { Monster = "Pistol Billionaire", Area = "Mansion" },
+    ["Conjured Cocoa"] = { Monster = "Chocolate Bar Battler", Area = "Chocolate" },
+    ["Mini Tusk"] = { Monster = "Mythological Pirate", Area = "BigMansion" },
+    ["Fish Tail"] = { Monster = "Fishman Warrior / Commando", Area = "Underwater City" },
+    ["Magma Ore"] = { Monster = "Military Soldier / Spy", Area = "Magma" },
+    ["Leather + Scrap Metal"] = { Monster = "Pirate / Brute", Area = "Pirate Village" },
+    ["Radiactive Material"] = { Monster = "Factory Staff", Area = "Bar" },
+}
+local QuestTable = {
+    { Min = 1, Max = 9, Quest = "BanditQuest1", Monster = "Bandit", Area = "Jungle" },
+    { Min = 10, Max = 14, Quest = "MonkeyQuest", Monster = "Monkey", Area = "Jungle" },
+    { Min = 15, Max = 29, Quest = "GorillaQuest", Monster = "Gorilla", Area = "Jungle" },
+    { Min = 30, Max = 39, Quest = "PirateQuest", Monster = "Pirate", Area = "Pirate Village" },
+    { Min = 40, Max = 59, Quest = "BruteQuest", Monster = "Brute", Area = "Pirate Village" },
+    { Min = 60, Max = 74, Quest = "DesertQuest", Monster = "Desert Bandit", Area = "Desert" },
+    { Min = 75, Max = 89, Quest = "DesertQuest", Monster = "Desert Officer", Area = "Desert" },
+    { Min = 90, Max = 99, Quest = "SnowQuest", Monster = "Snow Bandit", Area = "Snow Village" },
+    { Min = 100, Max = 119, Quest = "SnowQuest", Monster = "Snowman", Area = "Snow Village" },
+    { Min = 120, Max = 149, Quest = "MarineQuest", Monster = "Chief Petty Officer", Area = "Marine Fortress" },
+    { Min = 150, Max = 174, Quest = "SkyQuest", Monster = "Sky Bandit", Area = "Sky Island" },
+    { Min = 175, Max = 189, Quest = "SkyQuest", Monster = "Dark Master", Area = "Sky Island" },
+    { Min = 190, Max = 209, Quest = "PrisonerQuest", Monster = "Prisoner", Area = "Prison" },
+    { Min = 210, Max = 249, Quest = "PrisonerQuest", Monster = "Dangerous Prisoner", Area = "Prison" },
+    { Min = 250, Max = 299, Quest = "ColosseumQuest", Monster = "Toga Warrior / Gladiator", Area = "Colosseum" },
+    { Min = 300, Max = 324, Quest = "MagmaQuest", Monster = "Military Soldier", Area = "Magma Village" },
+    { Min = 325, Max = 374, Quest = "MagmaQuest", Monster = "Military Spy", Area = "Magma Village" },
+    { Min = 375, Max = 399, Quest = "FishmanQuest", Monster = "Fishman Warrior", Area = "Underwater City" },
+    { Min = 400, Max = 449, Quest = "FishmanQuest", Monster = "Fishman Commando", Area = "Underwater City" },
+    { Min = 450, Max = 474, Quest = "SkyExp1Quest", Monster = "God's Guard", Area = "Sky Upper" },
+    { Min = 475, Max = 524, Quest = "SkyExp1Quest", Monster = "Shanda", Area = "Sky Upper" },
+    { Min = 525, Max = 549, Quest = "SkyExp2Quest", Monster = "Royal Squad", Area = "Sky Upper" },
+    { Min = 550, Max = 624, Quest = "SkyExp2Quest", Monster = "Royal Soldier", Area = "Sky Upper" },
+    { Min = 625, Max = 649, Quest = "FountainQuest", Monster = "Galley Pirate", Area = "Fountain City" },
+    { Min = 650, Max = 700, Quest = "FountainQuest", Monster = "Galley Captain", Area = "Fountain City" },
+}
+
+local selectedMaterial = "Angel Wings"
+local function UpdateInfo()
+    local level = 1
+    pcall(function() level = Plr:WaitForChild("Data"):WaitForChild("Level").Value end)
+    local q = nil
+    for _, v in ipairs(QuestTable) do if level >= v.Min and level <= v.Max then q = v break end end
+    local m = MaterialData[selectedMaterial]
+    local text = "Level: " .. level .. "\n"
+    if q then text = text .. "Quest: " .. q.Quest .. "\nĐánh: " .. q.Monster .. "\nKhu: " .. q.Area .. "\n\n" end
+    if m then text = text .. "Material: " .. selectedMaterial .. "\nQuái: " .. m.Monster .. "\nKhu: " .. m.Area .. "\n\n→ Chạy tới NPC, nhận quest tay, đánh tay." end
+    InfoLabel.Text = text
+end
+
+local y = 38
+for mat, _ in pairs(MaterialData) do
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -20, 0, 22)
+    btn.Position = UDim2.new(0, 10, 0, y)
+    btn.Text = mat
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.BackgroundColor3 = Color3.fromRGB(30,25,55)
+    btn.Font = Enum.Font.Gotham
+    btn.TextSize = 11
+    btn.Parent = RightPanel
+    btn.MouseButton1Click:Connect(function() selectedMaterial = mat UpdateInfo() end)
+    y = y + 26
+    if y > 220 then break end
+end
+
+local Bottom = Instance.new("Frame")
+Bottom.Size = UDim2.new(1, -20, 0, 36)
+Bottom.Position = UDim2.new(0, 10, 0, 302)
+Bottom.BackgroundColor3 = Color3.fromRGB(18,15,35)
+Bottom.Parent = Main
+local BottomLabel = Instance.new("TextLabel")
+BottomLabel.Size = UDim2.new(1, -20, 1, 0)
+BottomLabel.Position = UDim2.new(0, 10, 0, 0)
+BottomLabel.Text = "DON_hud Final • Bấm logo để tắt / mở"
+BottomLabel.TextXAlignment = Enum.TextXAlignment.Left
+BottomLabel.TextColor3 = Color3.fromRGB(170,170,190)
+BottomLabel.Font = Enum.Font.Gotham
+BottomLabel.TextSize = 11
+BottomLabel.BackgroundTransparency = 1
+BottomLabel.Parent = Bottom
+
+local menuOpen = true
+local function ToggleMenu() menuOpen = not menuOpen Main.Visible = menuOpen end
+LogoBtn.MouseButton1Click:Connect(ToggleMenu)
+CloseBtn.MouseButton1Click:Connect(ToggleMenu)
+UpdateInfo()
+pcall(function() Plr.Data.Level.Changed:Connect(UpdateInfo) end)
+print("DON_hud Final đã chạy - Logo ID 71941541643732")
