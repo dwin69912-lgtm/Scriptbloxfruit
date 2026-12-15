@@ -1,0 +1,47 @@
+-- don_luckyfruits | DON_HUD
+local P=game:GetService("Players").LocalPlayer
+local G=Instance.new("ScreenGui") G.Name="don_luckyfruits" G.ResetOnSpawn=false G.Parent=P:WaitForChild("PlayerGui")
+local ID="rbxassetid://71941541643732"
+local function C(o,r) local c=Instance.new("UICorner") c.CornerRadius=UDim.new(0,r) c.Parent=o return c end
+local function B(p,s,pos,bg,txt,sz) local b=Instance.new("TextButton") b.Size=s b.Position=pos b.BackgroundColor3=bg b.Text=txt b.TextColor3=Color3.new(1,1,1) b.TextSize=sz b.Font=Enum.Font.GothamBold b.Parent=p C(b,10) return b end
+local function L(p,s,pos,bg,txt,sz,col) local l=Instance.new("TextLabel") l.Size=s l.Position=pos l.BackgroundColor3=bg l.Text=txt l.TextColor3=col or Color3.new(1,1,1) l.TextSize=sz l.Font=Enum.Font.GothamBold l.TextWrapped=true l.Parent=p return l end
+
+-- LOGO
+local logo=Instance.new("ImageButton") logo.Size=UDim2.new(0,90,0,90) logo.Position=UDim2.new(0,20,0,20) logo.BackgroundTransparency=1 logo.Image=ID logo.ScaleType=Enum.ScaleType.Crop logo.Parent=G C(logo,20)
+local t=Instance.new("TextLabel") t.Size=UDim2.new(1,0,0,30) t.Position=UDim2.new(0,0,1,-32) t.BackgroundTransparency=1 t.Text="DON_HUD" t.TextColor3=Color3.fromRGB(255,0,90) t.TextStrokeColor3=Color3.new(0,0,0) t.TextStrokeTransparency=0 t.TextSize=18 t.Font=Enum.Font.GothamBlack t.Rotation=-8 t.Parent=logo
+local st=Instance.new("UIStroke") st.Color=Color3.fromRGB(255,0,90) st.Thickness=2 st.Parent=logo
+
+-- MENU
+local m=Instance.new("Frame") m.Size=UDim2.new(0,360,0,430) m.Position=UDim2.new(.5,-180,.5,-215) m.BackgroundColor3=Color3.fromRGB(18,18,24) m.Visible=false m.Parent=G C(m,14)
+local hi=Instance.new("ImageLabel") hi.Size=UDim2.new(0,50,0,50) hi.Position=UDim2.new(0,15,0,10) hi.BackgroundTransparency=1 hi.Image=ID hi.ScaleType=Enum.ScaleType.Crop hi.Parent=m C(hi,25)
+local tt=L(m,UDim2.new(1,-80,0,50),UDim2.new(0,75,0,10),nil,"DON_HUD",26,Color3.fromRGB(255,0,90)) tt.BackgroundTransparency=1 tt.TextStrokeColor3=Color3.new(0,0,0) tt.TextStrokeTransparency=0 tt.Font=Enum.Font.GothamBlack tt.TextXAlignment=Enum.TextXAlignment.Left
+local luckyOn=false
+local lucky=B(m,UDim2.new(1,-40,0,42),UDim2.new(0,20,0,70),Color3.fromRGB(90,90,90),"X100 Lucky: OFF",15)
+local wheel=L(m,UDim2.new(1,-40,0,60),UDim2.new(0,20,0,122),Color3.fromRGB(35,35,45),"🎡 Sẵn sàng quay",16,Color3.fromRGB(255,255,0)) C(wheel,10)
+local fruits={{"Smoke","Common"},{"Flame","Uncommon"},{"Ice","Rare"},{"Dragon","Legendary"},{"Leopard","Mythical"},{"Dough","Mythical"}}
+local target=5
+local targetL=L(m,UDim2.new(1,-40,0,30),UDim2.new(0,20,0,192),Color3.fromRGB(50,50,60),"🎯 Mục tiêu: Leopard (Mythical)",14,Color3.fromRGB(0,255,150)) C(targetL,8)
+local function setT(i) target=i targetL.Text="🎯 Mục tiêu: "..fruits[i][1].." ("..fruits[i][2]..")" end
+local b1=B(m,UDim2.new(0,145,0,35),UDim2.new(0,20,0,232),Color3.fromRGB(150,100,0),"🎯 Tới Legendary",13)
+local b2=B(m,UDim2.new(0,145,0,35),UDim2.new(0,195,0,232),Color3.fromRGB(150,0,150),"🎯 Tới Mythical",13)
+local spin=B(m,UDim2.new(1,-40,0,50),UDim2.new(0,20,0,280),Color3.fromRGB(255,0,90),"XOAY TỚI TRÁI ĐÃ CHỌN",16)
+local rand=B(m,UDim2.new(1,-40,0,40),UDim2.new(0,20,0,340),Color3.fromRGB(60,60,70),"Quay Ngẫu Nhiên",14)
+local res=L(m,UDim2.new(1,-40,0,30),UDim2.new(0,20,0,390),nil,"",14) res.BackgroundTransparency=1
+
+local spinning=false
+local function doSpin(f)
+	if spinning then return end spinning=true res.Text=""
+	for i=1,22 do
+		local idx=f
+		if i<22 then idx=(i>17) and (f-(22-i)<1 and f-(22-i)+#fruits or f-(22-i)) or math.random(1,#fruits) end
+		wheel.Text="🎡 "..fruits[idx][1].." ("..fruits[idx][2]..")" task.wait(.05+(i/22)*.1)
+	end
+	wheel.Text="🎉 "..fruits[f][1] res.Text="Đã xoay tới: "..fruits[f][1].." ("..fruits[f][2]..")" spinning=false
+end
+
+logo.MouseButton1Click:Connect(function() m.Visible=not m.Visible end)
+lucky.MouseButton1Click:Connect(function() luckyOn=not luckyOn lucky.Text=luckyOn and "X100 Lucky: ON" or "X100 Lucky: OFF" lucky.BackgroundColor3=luckyOn and Color3.fromRGB(255,0,90) or Color3.fromRGB(90,90,90) end)
+b1.MouseButton1Click:Connect(function() for i,v in ipairs(fruits) do if v[2]=="Legendary" then setT(i) break end end end)
+b2.MouseButton1Click:Connect(function() for i,v in ipairs(fruits) do if v[2]=="Mythical" then setT(i) break end end end)
+spin.MouseButton1Click:Connect(function() doSpin(target) end)
+rand.MouseButton1Click:Connect(function() doSpin(math.random(1,#fruits)) end)
